@@ -1,29 +1,22 @@
 class Solution {
     public int countSubstrings(String s) {
-        int n = s.length();
         int count =0;
-
-        for(int i=0;i<n;i++){
-            count += checkPalindrom(s,i,i);
-            count += checkPalindrom(s,i,i+1);
+        for(int i=0;i<s.length();i++){
+            count+= countPalindrome(s,i,i);
+            count+= countPalindrome(s,i,i+1);
 
         }
         return count;
-
     }
 
-    public int checkPalindrom(String s, int left, int right){
-
+    public int countPalindrome(String s, int left, int right){
         int count =0;
-
-        while(left >= 0 && right < s.length() && s.charAt(left)==s.charAt(right)){
-            
-                count++;
-                left--;
-                right++;
+        while(left>=0 && right<s.length() && s.charAt(left)==s.charAt(right)){
+            count++;
+            left--;
+            right++;
             
         }
         return count;
-
-    }   
+    }
 }
